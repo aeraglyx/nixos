@@ -1,15 +1,10 @@
-// -*- mode: jsonc -*-
 {
-    // "layer": "top",
-    // "position": "bottom", // top | bottom | left | right
-    // "height": 30,
     "spacing": 12,
     "margin": "12 12 0 12",
     "modules-left": [
         "custom/os",
         "ext/workspaces",
         "mpris"
-        // "hyprland/windowcount"
         // "hyprland/window"
     ],
     "modules-center": [
@@ -24,7 +19,6 @@
         "pulseaudio",
         "battery",
         "group/hardware"
-        // "custom/notification"
     ],
     "custom/os": {
         "format": "",
@@ -33,14 +27,6 @@
     "ext/workspaces": {
         "format": "{name}",
         "on-click": "activate"
-    },
-    "hyprland/windowcount": {
-        "format": "[{}]",
-        // "format-empty": "",
-        // "format-windowed": "[T]",
-        // "format-fullscreen": "[{}]",
-        "hide-empty-text": true,
-        "separate-outputs": true
     },
     "hyprland/window": {
         "format": "{title}",
@@ -52,13 +38,6 @@
         },
         "max-length": 64,
         "separate-outputs": true
-    },
-    "custom/song": {
-        "format": "  {}",
-        "tooltip": false,
-        "exec": "python ~/.config/waybar/scripts/song.py",
-        "interval": 1,
-        "on-click": "hyprctl dispatch workspace 7"
     },
     "mpris": {
         "format": "{player_icon} {artist} | {title}",
@@ -178,24 +157,4 @@
             "critical": 5
         }
     }
-    // "custom/notification": {
-    //     "tooltip": false,
-    //     "format": "{icon} {}",
-    //     "format-icons": {
-    //         "notification": " ",
-    //         "none": " ",
-    //         "dnd-notification": " ",
-    //         "dnd-none": " ",
-    //         "inhibited-notification": " ",
-    //         "inhibited-none": " ",
-    //         "dnd-inhibited-notification": " ",
-    //         "dnd-inhibited-none": " "
-    //     },
-    //     "return-type": "json",
-    //     "exec-if": "which swaync-client",
-    //     "exec": "swaync-client -swb",
-    //     "on-click": "swaync-client -t -sw",
-    //     "on-click-right": "swaync-client -d -sw",
-    //     "escape": true
-    // }
 }
