@@ -21,7 +21,7 @@
     systemd.coredump.enable = false;
 
     services.speechd.enable = false;
-    services.journald.extraConfig = "SystemMaxUse=100M";
+    services.journald.settings.Journal.SystemMaxUse = "100M";
 
     services.devmon.enable = true;
     services.gvfs.enable = true;
