@@ -95,7 +95,7 @@
         mpd-mpris
 
         # Browsers
-        chromium
+        ungoogled-chromium
 
         # Messaging
         discord

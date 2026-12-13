@@ -81,6 +81,7 @@
         direnv
         nix-direnv
         eza
+        exiftool
 
         # TUI apps
         neovim

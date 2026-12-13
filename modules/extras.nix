@@ -31,7 +31,6 @@
         # CLI tools
         ffmpeg
         imagemagick
-        exiftool
         yt-dlp
 
         # Viewers & players
