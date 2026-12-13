@@ -28,9 +28,22 @@ local function run_script(script)
     return hl.dsp.exec_cmd("sh " .. scripts_dir .. script)
 end
 
+local function web_app(url)
+    return "chromium --app=" .. url
+end
+
+local function workspace_open(ws, program)
+    hl.dispatch(hl.dsp.focus({ workspace = ws }))
+    local win = hl.get_windows({ class = program })
+    if #win == 0 then
+        hl.dispatch(hl.dsp.exec_cmd(program))
+    end
+end
+
 -- scripts and stuff
 hl.bind(main_mod .. " + P", hl.dsp.exec_cmd("flameshot gui --clipboard --path ~/pictures/screenshots"))
 hl.bind(main_mod .. " + SHIFT + P", hl.dsp.exec_cmd("flameshot gui --clipboard --last-region --accept-on-select --path ~/pictures/screenshots ; notify-send 'last region saved' --urgency=low"))
+hl.bind(main_mod .. " + ALT + P", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(main_mod .. " + Z", run_script("screen_recording.sh"))
 hl.bind(main_mod .. " + SHIFT + Z", hl.dsp.exec_cmd(file_manager .. " ~/videos", tmp_win_wide))
 hl.bind(main_mod .. " + ALT + L", run_script("reload_stuff.sh"))
@@ -50,22 +63,10 @@ hl.bind(main_mod .. " + F", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + R", hl.dsp.focus({ workspace = 2 }))
 hl.bind(main_mod .. " + SHIFT + R", hl.dsp.exec_cmd(browser))
 hl.bind(main_mod .. " + L", hl.dsp.focus({ workspace = 4 }))
-
-hl.bind(main_mod .. " + D", function()
-    hl.dispatch(hl.dsp.focus({ workspace = 5 }))
-    hl.dispatch(hl.dsp.exec_cmd("hyprctl clients | grep -Fq \"class: discord\" || discord"))
-end)
-
-hl.bind(main_mod .. " + W", function()
-    hl.dispatch(hl.dsp.focus({ workspace = 9 }))
-    hl.dispatch(hl.dsp.exec_cmd("pgrep " .. remote_desktop .. " || " .. remote_desktop))
-end)
+hl.bind(main_mod .. " + D", function() workspace_open(5, "discord") end)
+hl.bind(main_mod .. " + W", function() workspace_open(9, remote_desktop) end)
 
 hl.bind(main_mod .. " + S", hl.dsp.exec_cmd(terminal .. " -e rmpc", tmp_win_wide))
-
-local function web_app(url)
-    return "chromium --app=" .. url
-end
 
 -- web apps
 hl.bind(main_mod .. " + I", hl.dsp.exec_cmd(web_app("https://monkeytype.com/"), tmp_win_wide))
