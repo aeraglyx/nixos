@@ -8,39 +8,68 @@ local colors = require("onyx.colors")
 
 local theme = {
     normal = {
-        a = { fg = colors.meh },
+        a = { fg = colors.dim },
         b = { fg = colors.dim },
         c = { fg = colors.dim },
     },
 }
 
+local function location()
+    return string.format("%d:%d", vim.fn.line("."), vim.fn.col("."))
+end
+
+local function progress()
+    local cur = vim.fn.line(".")
+    local tot = vim.fn.line("$")
+    if tot == 1 then return "100%%" end
+    local x = (cur - 1) / (tot - 1) * 100
+    return string.format("%d%%%%", x)
+end
+
 local function modified_color()
-    return { fg = vim.bo.modified and colors.blue or colors.dim }
+    return vim.bo.modified and { fg = colors.blue } or nil
 end
 
 lualine.setup({
     options = {
         theme = theme,
-        section_separators = "",
-        component_separators = "",
+        component_separators = " / ",
+        padding = 0,
     },
     sections = {
-        lualine_a = { "mode" },
+        lualine_a = { },
         lualine_b = { },
         lualine_c = {
+            { "mode" },
             { "branch", icon = "" },
-            { "filename", color = modified_color, symbols = { modified = "" } },
-            { "diagnostics" },
+            {
+                "filename",
+                path = 4,
+                color = modified_color,
+                symbols = {
+                    modified = "",
+                    readonly = "",
+                    unnamed  = "-",
+                    newfile  = "-",
+                }
+            },
+            {
+                "diagnostics",
+                diagnostics_color = {
+                    hint = { fg = colors.dim },
+                    info = { fg = colors.dim },
+                }
+            },
         },
         lualine_x = {
-            "selectioncount",
-            "encoding",
-            "fileformat",
+            { "selectioncount" },
+            { "encoding" },
+            { "fileformat" },
             { "filetype", icons_enabled = false },
-            "location",
-            "progress",
+            { location },
+            { progress },
         },
         lualine_y = { },
-        lualine_z = { }
+        lualine_z = { },
     },
 })
