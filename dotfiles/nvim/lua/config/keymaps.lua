@@ -8,9 +8,7 @@ keymap.set("n", "U", vim.cmd.redo, { desc = "Redo" })
 keymap.set("n", "<leader>res", "<cmd>restart<cr>", { desc = "Restart" })
 
 -- saving
-keymap.set("n", "<C-s>", "<cmd>w<CR>")
-keymap.set("v", "<C-s>", "<esc><cmd>w<CR>")
-keymap.set("i", "<C-s>", "<esc><cmd>w<CR>gi")
+keymap.set({ "n", "v", "i" }, "<C-s>", "<cmd>silent w<CR>")
 
 -- quitting
 keymap.set({ "n", "i", "v" }, "<C-d>", "<esc><cmd>q<CR>")
@@ -24,9 +22,11 @@ keymap.set("n", "Y", "<cmd>%y<CR>")
 keymap.set("n", "<space>o", "mxo<esc>`x")
 keymap.set("n", "<space>O", "mxO<esc>`x")
 
--- moving vertically through wrapped lines
+-- moving through wrapped lines
 keymap.set("n", "<down>", "gj")
 keymap.set("n", "<up>", "gk")
+keymap.set("i", "<down>", "<C-o>gj")
+keymap.set("i", "<up>", "<C-o>gk")
 
 -- moving lines up and down
 keymap.set("n", "<A-e>", "<cmd>m +1<CR>==")
@@ -49,23 +49,22 @@ keymap.set("n", "<C-e>", "<C-w><C-j>", { desc = "Move focus to the lower window"
 keymap.set("n", "<C-u>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 -- tabs
-keymap.set("n", "<leader>to", "<cmd>tabnew<CR>", { desc = "Open new tab" })
-keymap.set("n", "<leader>tk", "<cmd>tabclose<CR>", { desc = "Close current tab" })
-keymap.set("n", "<F1>", "<cmd>tabp<CR>", { desc = "Go to previous tab" })
-keymap.set("n", "<F3>", "<cmd>tabn<CR>", { desc = "Go to next tab" })
-keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" })
+keymap.set("n", "<leader>te", "<cmd>tabnew | Telescope find_files<CR>", { desc = "Open new tab" })
+keymap.set("n", "<leader>tf", "<cmd>tabclose<CR>", { desc = "Close current tab" })
+keymap.set("n", "<leader>th", "<cmd>tabprevious<CR>", { desc = "Go to previous tab" })
+keymap.set("n", "<leader>ta", "<cmd>tabnext<CR>", { desc = "Go to next tab" })
 
 -- comments
 keymap.set("v", "m", "mxgc`x", { remap = true, desc = "Comment selection" })
 keymap.set("n", "mm", "mxgcc`x", { remap = true, desc = "Comment line" })
 
 -- TODO
-keymap.set("n", "mo", "oTODO: <esc>mmA", { remap = true, desc = "Add a T[O]DO comment" })
-keymap.set("n", "me", "oNOTE: <esc>mmA", { remap = true, desc = "Add a NOT[E] comment" })
-keymap.set("n", "mh", "oHACK: <esc>mmA", { remap = true, desc = "Add a [H]ACK comment" })
-keymap.set("n", "ma", "oWARN: <esc>mmA", { remap = true, desc = "Add a W[A]RN comment" })
+keymap.set("n", "mo", "oTODO: <esc>mmA",  { remap = true, desc = "Add a T[O]DO comment" })
+keymap.set("n", "me", "oNOTE: <esc>mmA",  { remap = true, desc = "Add a NOT[E] comment" })
+keymap.set("n", "mh", "oHACK: <esc>mmA",  { remap = true, desc = "Add a [H]ACK comment" })
+keymap.set("n", "ma", "oWARN: <esc>mmA",  { remap = true, desc = "Add a W[A]RN comment" })
 keymap.set("n", "mf", "oFIXME: <esc>mmA", { remap = true, desc = "Add a [F]IXME comment" })
-keymap.set("n", "mu", "oBUG: <esc>mmA", { remap = true, desc = "Add a B[U]G comment" })
+keymap.set("n", "mu", "oBUG: <esc>mmA",   { remap = true, desc = "Add a B[U]G comment" })
 
 -- numbers
 keymap.set({ "n", "v" }, "+", "<C-a>", { desc = "Increment number" })

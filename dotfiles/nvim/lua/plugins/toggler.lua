@@ -6,4 +6,4 @@ toggler.setup({
     remove_default_keybinds = true,
 })
 
-vim.keymap.set({"n", "v"}, "<leader>te", toggler.toggle, { desc = "Toggle text" })
+vim.keymap.set({"n", "v"}, "<leader>to", toggler.toggle, { desc = "Toggle text" })
