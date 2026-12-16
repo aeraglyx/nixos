@@ -1,0 +1,19 @@
+* {
+    font-family: "CaskaydiaMono Nerd Font" !important;
+}
+
+.titlebar-buttonbox-container {
+    display: none !important;
+}
+
+#page-action-buttons {
+    display: none !important;
+}
+
+#tabs-newtab-button {
+    display: none !important;
+}
+
+.buttons-wrapper {
+    display: none !important;
+}
