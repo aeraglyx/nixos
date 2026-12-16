@@ -18,8 +18,7 @@ colorizer.setup({
 vim.pack.add({ "https://github.com/rachartier/tiny-cmdline.nvim" })
 local tiny_cmdline = require("tiny-cmdline")
 tiny_cmdline.setup({
-    width = { value = 60 },
-    position = { y = "75%" },
+    width = { value = 55 },
     native_types = { },
 })
 
