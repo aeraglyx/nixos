@@ -19,15 +19,15 @@ vim.opt.cursorline = true
 
 vim.opt.scrolloff = 4
 vim.opt.smoothscroll = true
-vim.opt.mousescroll = "ver:1,hor:1"
+vim.opt.mousescroll = { ver = 1, hor = 2 }
 
 vim.opt.inccommand = "split"
 vim.opt.signcolumn = "yes:1"
 vim.opt.statuscolumn = "%s%3l  "
-vim.opt.fillchars:append { eob = " " }
+vim.opt.fillchars = { eob = " " }
 
 vim.opt.list = true
-vim.opt.listchars = "tab:> ,trail:•"
+vim.opt.listchars = { tab = "> ", trail = "•", nbsp = "•" }
 
 vim.opt.splitright = true
 vim.opt.splitbelow = true

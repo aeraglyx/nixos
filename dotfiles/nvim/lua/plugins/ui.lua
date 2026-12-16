@@ -8,13 +8,11 @@ diff.setup({
 })
 
 
-
 vim.pack.add({ "https://github.com/catgoose/nvim-colorizer.lua" })
 local colorizer = require("colorizer")
 colorizer.setup({
     options = { parsers = { names = { enable = false }, }, },
 })
-
 
 
 vim.pack.add({ "https://github.com/rachartier/tiny-cmdline.nvim" })
@@ -26,14 +24,12 @@ tiny_cmdline.setup({
 })
 
 
-
 vim.pack.add({ "https://github.com/lukas-reineke/indent-blankline.nvim" })
 local indent = require("ibl")
 indent.setup({
     indent = { char = "|", tab_char = "|" },
     scope = { enabled = false },
 })
-
 
 
 vim.pack.add({ "https://github.com/folke/zen-mode.nvim" })
@@ -48,7 +44,6 @@ zen.setup({
 vim.keymap.set("n", "<leader>z", "<cmd>ZenMode<CR>", { desc = "Zen Mode" })
 
 
-
 vim.pack.add({ "https://github.com/nvim-tree/nvim-web-devicons" })
 local icons = require("nvim-web-devicons")
 icons.setup({
@@ -56,5 +51,3 @@ icons.setup({
 })
 local colors = require("onyx.colors")
 require("nvim-web-devicons").set_default_icon('', colors.text, 251)
-
-
