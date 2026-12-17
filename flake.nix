@@ -39,7 +39,6 @@
                     ./modules/common.nix
                     ./modules/physical.nix
                     ./modules/desktop.nix
-                    ./modules/extras.nix
                 ];
             };
             work = lib.nixosSystem {

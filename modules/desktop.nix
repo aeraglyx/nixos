@@ -59,7 +59,7 @@
 
     environment.systemPackages = with pkgs-unstable; [
 
-        # WM stuff
+        # wm stuff
         hyprlock
         hypridle
         hyprpicker
@@ -72,11 +72,11 @@
         nautilus
         dunst
 
-        # Terminals
+        # terminals
         xdg-terminal-exec
         ghostty
 
-        # Utils
+        # utils
         libnotify
         wl-clipboard
         cliphist
@@ -84,23 +84,22 @@
         grim
         slurp
 
-        # Viewers & players
+        # viewers & players
+        qimgv
         playerctl
         mpv
-        zathura
-        feh
 
-        # Music
+        # music
         mpc
         mpd-mpris
 
-        # Browsers
+        # browsers
         ungoogled-chromium
 
-        # Messaging
+        # messaging
         discord
 
-        # Remote Desktop
+        # remote Desktop
         parsec-bin
     ];
 

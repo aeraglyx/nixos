@@ -43,6 +43,22 @@
         pulse.enable = true;
     };
 
+    services.mpd = {
+        enable = true;
+        user = "aeraglyx";
+        settings = {
+            music_directory = "/home/aeraglyx/moosic";
+            audio_output = [{
+                type = "pipewire";
+                name = "pipewire output";
+            }];
+        };
+    };
+
+    systemd.services.mpd.environment = {
+        XDG_RUNTIME_DIR = "/run/user/1000";
+    };
+
     services.xserver.videoDrivers = [ "nvidia" ];
 
     hardware = {
@@ -58,7 +74,40 @@
     };
 
     environment.systemPackages = with pkgs-unstable; [
+
+        # hardware
         liquidctl
+        sshfs
+
+        # utils
+        showmethekey
+        tesseract
+        czkawka
+
+        # capture
+        flameshot
+        gpu-screen-recorder
+
+        # cli tools
+        ffmpeg
+        imagemagick
+        yt-dlp
+
+        # music
+        rmpc
+        puddletag
+
+        # media creation
+        blender
+        blender_5_2
+        blender_5_3
+
+        # messaging
+        signal-desktop
+
+        # browsers
+        google-chrome
+        tor-browser
     ];
 
     system.stateVersion = "24.11";
