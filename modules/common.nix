@@ -6,6 +6,7 @@
         warn-dirty = false;
         download-buffer-size = 524288000;
         use-xdg-base-directories = true;
+        allowed-users = [ "@wheel" ];
     };
 
     time.timeZone = "Europe/Prague";
@@ -35,7 +36,9 @@
         };
     };
 
+    security.protectKernelImage = true;
     security.sudo.extraConfig = "Defaults pwfeedback";
+    security.sudo.execWheelOnly = true;
 
     xdg.directories.enable = true;
 
