@@ -1,4 +1,5 @@
 disableStartupPopups: true
+update: { days: 0 }
 gui:
   theme:
     defaultFgColor:
