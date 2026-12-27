@@ -48,4 +48,4 @@ done
 symlink_home "bash/.bashrc" ".bashrc"
 symlink_home "bash/.profile" ".profile"
 symlink_home "ssh/config" ".ssh/config"
-symlink_home "blender/scripts/startup" ".config/blender/5.1/scripts/startup"
+symlink_home "blender/scripts/startup" ".config/blender/5.3/scripts/startup"
