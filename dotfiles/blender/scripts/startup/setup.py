@@ -60,7 +60,8 @@ def setup_preferences():
     prefs.view.show_navigate_ui = False
     prefs.view.show_developer_ui = True
     prefs.view.show_statusbar_memory = True
-    prefs.view.show_statusbar_vram = True
+    if not prefs.view.is_property_readonly("show_statusbar_vram"):
+        prefs.view.show_statusbar_vram = True
     prefs.view.show_view_name = False
     prefs.view.ui_scale = 1.1
     prefs.view.menu_close_leave = True
