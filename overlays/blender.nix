@@ -94,10 +94,10 @@ in rec {
     };
 
     blender_5_3 = mkBlender rec {
-        version = "5.3.0";
-        src = srcOfficial version "sha256-2suCZBl6P3/aYAEoWlpQb8l+6UOIEmHCw71jyILyLgU=";
+        version = "5.3.1";
+        src = srcOfficial version "sha256-MpSZJTJbuF7kJz6kwFhBqnq62BxVScFUNAn2gkvBgv4=";
     };
 
-    blender = mkBlenderSymlink final blender_5_2;
+    blender = mkBlenderSymlink final blender_5_3;
 
 }
