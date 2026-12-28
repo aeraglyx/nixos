@@ -28,7 +28,7 @@ sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 [mode]
-normal_main = { fg = "#8b8b8b", bg = "#1f1f1f", bold = false }
+normal_main = { fg = "#525252", bg = "#1f1f1f", bold = false }
 normal_alt  = { fg = "#525252", bg = "#1f1f1f", bold = false }
 select_main = { fg = "cyan",    bg = "#1f1f1f", bold = false }
 select_alt  = { fg = "#525252", bg = "#1f1f1f", bold = false }
