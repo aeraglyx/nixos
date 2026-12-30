@@ -1,7 +1,7 @@
 {
   "plugins": {
     "blink.cmp": {
-      "rev": "548789e0c5c799405d78fca3c89b2f855c1e5d10",
+      "rev": "450825b13c2a0053ce045c7401593e55343aa8db",
       "src": "https://github.com/saghen/blink.cmp"
     },
     "blink.lib": {
@@ -37,7 +37,7 @@
       "src": "https://github.com/catgoose/nvim-colorizer.lua"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "57a0b8f0d20062ba0f8bf821f02eec96c99461d9",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-toggler": {
@@ -45,11 +45,11 @@
       "src": "https://github.com/nguyenvukhang/nvim-toggler"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "cd617932b93b88306d0e54dfd74b1b79e94ab17a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-web-devicons": {
-      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "oil.nvim": {
@@ -69,7 +69,7 @@
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "497b21f5482a6ec6c2acb4b7b8c5258b94b343e2",
+      "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "todo-comments.nvim": {
@@ -77,7 +77,7 @@
       "src": "https://github.com/folke/todo-comments.nvim"
     },
     "yazi.nvim": {
-      "rev": "86a4b3624796e962552bbb4ff0a25c0c5fd83d7a",
+      "rev": "feed3246a34b23a02846b4c72f6a59f87dc689c0",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     },
     "zen-mode.nvim": {
