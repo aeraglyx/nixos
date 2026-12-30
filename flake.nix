@@ -14,26 +14,21 @@
         let
             system = "x86_64-linux";
             lib = nixpkgs.lib;
-            overlays = [
-                (import ./overlays/blender.nix)
-            ];
+            overlays = [( import ./overlays/blender.nix )];
             pkgs-unstable = import nixpkgs-unstable {
-                system = system;
+                inherit system overlays;
                 config.allowUnfreePackages = [
                     "discord"
                     "discord-unwrapped"
                     "google-chrome"
                     "parsec-bin"
                 ];
-                overlays = overlays;
             };
             custom-pkgs = import ./modules/custom-pkgs.nix { inherit pkgs-unstable; };
         in {
         nixosConfigurations = {
             main = lib.nixosSystem {
-                specialArgs = {
-                    inherit pkgs-unstable;
-                };
+                specialArgs = { inherit pkgs-unstable; };
                 modules = [
                     ./hosts/main/config.nix
                     ./modules/common.nix
@@ -42,9 +37,7 @@
                 ];
             };
             work = lib.nixosSystem {
-                specialArgs = {
-                    inherit pkgs-unstable;
-                };
+                specialArgs = { inherit pkgs-unstable; };
                 modules = [
                     ./hosts/work/config.nix
                     "${inputs.nixos-wsl}/modules"
@@ -52,9 +45,7 @@
                 ];
             };
             laptop = lib.nixosSystem {
-                specialArgs = {
-                    inherit pkgs-unstable;
-                };
+                specialArgs = { inherit pkgs-unstable; };
                 modules = [
                     ./hosts/laptop/config.nix
                     ./modules/common.nix
@@ -63,9 +54,7 @@
                 ];
             };
             server = lib.nixosSystem {
-                specialArgs = {
-                    inherit pkgs-unstable;
-                };
+                specialArgs = { inherit pkgs-unstable; };
                 modules = [
                     ./hosts/server/config.nix
                     ./modules/common.nix
