@@ -1,6 +1,8 @@
 disableStartupPopups: true
 update: { days: 0 }
 
+git: { diffRenderers: [{ type: rawGit }] }
+
 gui:
   scrollHeight: 1
   nerdFontsVersion: "3"
@@ -8,6 +10,7 @@ gui:
   showBottomLine: false
   showRootItemInFileTree: false
   sidePanelWidth: 0.4
+  separateStagedAndUnstagedFiles: false
 
   theme:
     activeBorderColor: [ default, bold ]
