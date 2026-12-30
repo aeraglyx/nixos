@@ -21,7 +21,6 @@
                     "discord"
                     "discord-unwrapped"
                     "google-chrome"
-                    "parsec-bin"
                 ];
             };
             custom-pkgs = import ./modules/custom-pkgs.nix { inherit pkgs-unstable; };

@@ -1,6 +1,8 @@
 { pkgs, pkgs-unstable, ... }:
 
 {
+    nixpkgs.config.allowUnfreePackages = [ "parsec-bin" ];
+
     security = {
         rtkit.enable = true;
         polkit.enable = true;
@@ -100,7 +102,7 @@
         discord
 
         # remote Desktop
-        parsec-bin
+        pkgs.parsec-bin
     ];
 
     fonts.fontDir.enable = true;
