@@ -1,8 +1,13 @@
-{ pkgs-unstable, lib, ... }:
+{ pkgs-unstable, ... }:
 
 {
     imports = [
         ./hardware.nix
+    ];
+
+    nixpkgs.config.allowUnfreePackages = [
+        "nvidia-x11"
+        "nvidia-kernel-modules"
     ];
 
     swapDevices = [{
@@ -20,11 +25,6 @@
         cores = 8;
         max-jobs = 12;
     };
-
-    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-        "nvidia-x11"
-        "nvidia-kernel-modules"
-    ];
 
     networking.hostName = "main";
     networking.hostId = "1a0f47f2";

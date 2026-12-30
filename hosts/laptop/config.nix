@@ -1,8 +1,13 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
     imports = [
         ./hardware.nix
+    ];
+
+    nixpkgs.config.allowUnfreePackages = [
+        "nvidia-x11"
+        "nvidia-kernel-modules"
     ];
 
     swapDevices = [{
@@ -10,11 +15,6 @@
         size = 4 * 1024;  # MB
         randomEncryption.enable = true;
     }];
-
-    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-        "nvidia-x11"
-        "nvidia-kernel-modules"
-    ];
 
     networking.hostName = "laptop";
     networking.networkmanager.enable = true;

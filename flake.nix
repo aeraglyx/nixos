@@ -19,7 +19,7 @@
             ];
             pkgs-unstable = import nixpkgs-unstable {
                 system = system;
-                config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+                config.allowUnfreePackages = [
                     "discord"
                     "discord-unwrapped"
                     "google-chrome"
