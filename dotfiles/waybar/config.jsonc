@@ -5,7 +5,6 @@
         "custom/os",
         "ext/workspaces",
         "mpris"
-        // "hyprland/window"
     ],
     "modules-center": [
         "clock"
@@ -13,8 +12,6 @@
     "modules-right": [
         "custom/screen-recorder",
         "custom/time-tracker",
-        // "custom/vpn",
-        // "custom/nightlight",
         "network",
         "pulseaudio",
         "battery",
@@ -49,21 +46,8 @@
         "ellipsis": "...",
         "player-icons": {
             "default": " ",
-            "firefox": " ",
-            "spotify": " "
+            "firefox": " "
         }
-    },
-    "custom/nightlight": {
-        "format": " {}",
-        "exec": "sunsetr status | grep 'Temperature' | awk '{print $NF}'",
-        "interval": 300
-    },
-    "custom/vpn": {
-        "format": " {}",
-        "exec": "echo VPN",
-        "exec-if": "[[ $(mullvad status | head -n 1) != Connected ]]",
-        "interval": 5,
-        "on-click": "mullvad-vpn"
     },
     "custom/time-tracker": {
         "format": "󱎫 {}",
