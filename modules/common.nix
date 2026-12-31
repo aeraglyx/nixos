@@ -27,10 +27,10 @@
             supportsDryActivation = true;
             text = ''
                 if [ -e /run/current-system ]; then
-                    echo
-                    PATH=$PATH:${lib.makeBinPath [ pkgs.nix pkgs.nvd ]}
-                    nvd diff /run/current-system "$systemConfig" | tail -n +3
-                    echo
+                    echo " "
+                    PATH=$PATH:${lib.makeBinPath [ pkgs-unstable.dix ]}
+                    dix diff --color=always /run/current-system "$systemConfig" | tail -n +3
+                    echo " "
                 fi
             '';
         };
@@ -74,7 +74,6 @@
         wget
         unzip
         killall
-        nvd
         tealdeer
         translate-shell
         libqalculate
@@ -85,6 +84,7 @@
         nix-direnv
         eza
         exiftool
+        dix
 
         # TUI apps
         neovim
