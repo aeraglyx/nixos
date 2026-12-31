@@ -76,8 +76,8 @@ hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd(web_app("https://search.nixo
 -- move focus
 hl.bind(main_mod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(main_mod .. " + A", hl.dsp.focus({ direction = "right" }))
-hl.bind(main_mod .. " + E", hl.dsp.focus({ direction = "down" }))
-hl.bind(main_mod .. " + U", hl.dsp.focus({ direction = "up" }))
+hl.bind(main_mod .. " + E", hl.dsp.focus({ window = "tiled" }))
+hl.bind(main_mod .. " + U", hl.dsp.focus({ window = "floating" }))
 
 -- move and resize windows
 hl.bind(main_mod .. " + ALT + H", hl.dsp.layout("swapcol l"))
