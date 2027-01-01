@@ -73,11 +73,12 @@ hl.config({
     input = {
         kb_layout  = "us",
         numlock_by_default = true,
+        repeat_delay = 200,
+        repeat_rate = 36,
 
         accel_profile = utils.accel_profile(0.9),
 
-        repeat_delay = 200,
-        repeat_rate = 36,
+        focus_on_close = 2,
     },
 
     cursor = {
