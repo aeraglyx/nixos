@@ -3,9 +3,9 @@ smoothing = true
 startup_duration = 1
 update_interval = "auto"
 
-night_temp = 2200
+night_temp = 2400
 day_temp = 6500
-night_gamma = 75
+night_gamma = 80
 day_gamma = 100
 
 transition_mode = "start_at"
